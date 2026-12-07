@@ -195,22 +195,22 @@ class Senso4sBinarySensorEntity(
 
         
         
-       device_info = self._attr_device_info
+        device_info = self._attr_device_info
 
-       if device_info is not None:
-           merged = (
-               device_info.as_dict()
-               if isinstance(device_info, DeviceInfo)
-               else dict(device_info)
-           )
-       else:
-           merged = {}
+        if device_info is not None:
+            merged = (
+                device_info.as_dict()
+                if isinstance(device_info, DeviceInfo)
+                else dict(device_info)
+            )
+        else:
+            merged = {}
 
-       identifiers = set(merged.get("identifiers") or set())
-       identifiers.add((DOMAIN, address))
-       merged["identifiers"] = identifiers
+        identifiers = set(merged.get("identifiers") or set())
+        identifiers.add((DOMAIN, address))
+        merged["identifiers"] = identifiers
 
-       self._attr_device_info = DeviceInfo(**merged) 
+        self._attr_device_info = DeviceInfo(**merged) 
 
     @property
     def _coordinator(self) -> Senso4sCoordinator:
