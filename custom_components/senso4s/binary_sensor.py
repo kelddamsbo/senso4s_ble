@@ -192,11 +192,10 @@ class Senso4sBinarySensorEntity(
         # Preserve pre-rc8 unique_id format and add our domain identifier
         # alongside the framework's bluetooth-domain one. See sensor.py.
         self._attr_unique_id = f"{address}_{entity_key.key}"
-        merged = dict(self._attr_device_info or {})
-        identifiers = set(merged.get("identifiers", set()))
+        device_info = self._attr_device_info
+        identifiers = set(device_info.identifiers)
         identifiers.add((DOMAIN, address))
-        merged["identifiers"] = identifiers
-        self._attr_device_info = merged
+        device_info.identifiers = identifiers
 
     @property
     def _coordinator(self) -> Senso4sCoordinator:
